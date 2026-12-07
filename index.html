@@ -7,22 +7,37 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <a-scene>
+    <a-scene background="color: #DCEBF7" fog="type: exponential; color: #DCEBF7; density: 0.15">
   <!-- Cube de 1 m de côté posé sur le sol (y = 0.5, la moitié de sa hauteur) et éloigné de 4 mètres de la caméra -->
   <a-box
     width="1"
     height="1"
     depth="1"
     position="0 0.5 -4"
-    color="#62003C"
+    color="#FFFFFF"
   ></a-box>
+  <a-box
+    width="1"
+    height="1"
+    depth="1"
+    position="1.25 0.5 -4"
+    color="#FFFFFF"
+  ></a-box>
+    <a-box
+    width="1"
+    height="1"
+    depth="1"
+    position="2.5 0.5 -4"
+    color="#FFFFFF"
+  ></a-box>
+  
   <!-- Sol : 60 m × 60 m, tourné de -90° autour de x pour que sa face visible regarde vers le haut -->
   <a-plane
     position="0 0 -15"
     rotation="-90 0 0"
     width="60"
     height="60"
-    color="#62003A"
+    color="#161E26"
   ></a-plane>
 </a-scene>
   </body>
