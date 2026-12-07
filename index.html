@@ -7,38 +7,201 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
-    <a-scene background="color: #DCEBF7" fog="type: exponential; color: #DCEBF7; density: 0.15">
-  <!-- Cube de 1 m de côté posé sur le sol (y = 0.5, la moitié de sa hauteur) et éloigné de 4 mètres de la caméra -->
-  <a-box
-    width="1"
-    height="1"
-    depth="1"
-    position="0 0.5 -4"
-    color="#FFFFFF"
-  ></a-box>
-  <a-box
-    width="1"
-    height="1"
-    depth="1"
-    position="1.25 0.5 -4"
-    color="#FFFFFF"
-  ></a-box>
-    <a-box
-    width="1"
-    height="1"
-    depth="1"
-    position="2.5 0.5 -4"
-    color="#FFFFFF"
-  ></a-box>
-  
-  <!-- Sol : 60 m × 60 m, tourné de -90° autour de x pour que sa face visible regarde vers le haut -->
-  <a-plane
-    position="0 0 -15"
-    rotation="-90 0 0"
-    width="60"
-    height="60"
-    color="#161E26"
-  ></a-plane>
-</a-scene>
+    <!-- <a-scene background="color: #DCEBF7" fog="type: exponential; color: #DCEBF7; density: 0.15">-->
+    <a-scene background="color: #DCEBF7">
+      <a-assets timeout="10000">
+        <a-asset-item
+          id="machine-glb"
+          src="./models/machine.glb"
+        ></a-asset-item>
+        <a-asset-item id="bench-glb" src="./models/bench.glb"></a-asset-item>
+      </a-assets>
+
+      <!-- bancs -->
+      <a-entity
+        gltf-model="#bench-glb"
+        position="1 0.5 -1"
+        rotation="0 -90 0"
+        scale="3 3 3"
+      ></a-entity>
+      <a-entity
+        gltf-model="#bench-glb"
+        position="1 0.5 0"
+        rotation="0 90 0"
+        scale="3 3 3"
+      ></a-entity>
+      <a-entity
+        gltf-model="#bench-glb"
+        position="5 0.5 -1"
+        rotation="0 -90 0"
+        scale="3 3 3"
+      ></a-entity>
+      <a-entity
+        gltf-model="#bench-glb"
+        position="5 0.5 0"
+        rotation="0 90 0"
+        scale="3 3 3"
+      ></a-entity>
+
+      <!-- ligne de gauche devant -->
+      <a-entity
+        gltf-model="#machine-glb"
+        position="0 0.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="1 0.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="-1 0.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="0 1.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="1 1.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="-1 1.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+
+      <!-- ligne de gauche derriere -->
+      <a-entity
+        gltf-model="#machine-glb"
+        position="5 0.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="6 0.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="4 0.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="5 1.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="6 1.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="4 1.5 -4"
+        rotation="0 -90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+
+      <!-- ligne de droite devant-->
+      <a-entity
+        gltf-model="#machine-glb"
+        position="0 0.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="1 0.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="-1 0.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="0 1.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="1 1.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="-1 1.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+
+      <!-- ligne de droite derriere-->
+      <a-entity
+        gltf-model="#machine-glb"
+        position="5 0.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="6 0.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="4 0.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="5 1.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="6 1.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <a-entity
+        gltf-model="#machine-glb"
+        position="4 1.5 2"
+        rotation="0 90 0"
+        scale="0.01 0.01 0.01"
+      ></a-entity>
+      <!-- Sol : 60 m × 60 m, tourné de -90° autour de x pour que sa face visible regarde vers le haut -->
+      <a-plane
+        position="0 0 -15"
+        rotation="-90 0 0"
+        width="60"
+        height="60"
+        color="#161E26"
+      ></a-plane>
+    </a-scene>
   </body>
 </html>
