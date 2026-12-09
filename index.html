@@ -8,107 +8,103 @@
   </head>
   <body>
     <!-- <a-scene background="color: #DCEBF7" fog="type: exponential; color: #DCEBF7; density: 0.15">-->
-    <a-scene background="color: #DCEBF7"  fog="type: exponential; color: #DCEBF7; density: 0.25">
+    <a-scene background="color: #DCEBF7" fog="type: exponential; color: #DCEBF7; density: 0.03">
       <a-assets timeout="10000">
         <a-asset-item
           id="machine_lisse-glb"
           src="./models/machine_lisse.glb"
         ></a-asset-item>
         <a-asset-item id="bench-glb" src="./models/bench.glb"></a-asset-item>
-        <img
-          id="checkerboard"
-          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Crect width='128' height='128' fill='white'/%3E%3Cpath fill='black' d='M0 0h64v64H0zM64 64h64v64H64z'/%3E%3C/svg%3E"
-        />
       </a-assets>
 
       <!-- bancs -->
       <a-entity
         gltf-model="#bench-glb"
-        position="-0.53 0.42403 -1.4"
+        position="-0.1277 0.42403 -1.4"
         rotation="0 0 0"
         scale="1.19166 1.58752 2.51376"
       ></a-entity>
       <a-entity
         gltf-model="#bench-glb"
-        position="0.53 0.42403 -1.4"
+        position="0.1277 0.42403 -1.4"
+        rotation="0 180 0"
+        scale="1.19166 1.58752 2.51376"
+      ></a-entity>
+      <a-entity
+        gltf-model="#bench-glb"
+        position="-0.1277 0.42403 1.4"
         rotation="0 0 0"
         scale="1.19166 1.58752 2.51376"
       ></a-entity>
       <a-entity
         gltf-model="#bench-glb"
-        position="-0.53 0.42403 1.4"
-        rotation="0 0 0"
-        scale="1.19166 1.58752 2.51376"
-      ></a-entity>
-      <a-entity
-        gltf-model="#bench-glb"
-        position="0.53 0.42403 1.4"
-        rotation="0 0 0"
+        position="0.1277 0.42403 1.4"
+        rotation="0 180 0"
         scale="1.19166 1.58752 2.51376"
       ></a-entity>
 
       <!-- Machines de 415 x 595 x 845 mm, jointives par groupes de trois -->
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0 -1.82" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0 -1.405" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0 -0.99" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0 0.99" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0 1.405" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0 1.82" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0 -1.82" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0 -1.405" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0 -0.99" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0 0.99" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0 1.405" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0 1.82" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0 -1.82" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0 -1.405" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0 -0.99" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0 0.99" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0 1.405" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0 1.82" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0 -1.82" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0 -1.405" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0 -0.99" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0 0.99" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0 1.405" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0 1.82" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
 
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0.845 -1.82" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0.845 -1.405" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0.845 -0.99" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0.845 0.99" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0.845 1.405" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="-1.633 0.845 1.82" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0.845 -1.82" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0.845 -1.405" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0.845 -0.99" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0.845 0.99" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0.845 1.405" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
-      <a-entity gltf-model="#machine_lisse-glb" position="1.633 0.845 1.82" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0.845 -1.82" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0.845 -1.405" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0.845 -0.99" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0.845 0.99" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0.845 1.405" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="-2.2025 0.845 1.82" rotation="0 0 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0.845 -1.82" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0.845 -1.405" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0.845 -0.99" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0.845 0.99" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0.845 1.405" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
+      <a-entity gltf-model="#machine_lisse-glb" position="2.2025 0.845 1.82" rotation="0 180 0" scale="0.0076675 0.00845 0.0054871"></a-entity>
 
-      <!-- Sol en damier : 3,681 m × 5,824 m -->
+      <!-- Sol en damier : 5 m × 5,824 m -->
       <a-plane
         position="0 0 0"
         rotation="-90 0 0"
-        width="3.681"
+        width="5"
         height="5.824"
-        material="src: #checkerboard; repeat: 1.8405 2.912; roughness: 1; metalness: 0"
+        material="src: #checkerboard; repeat: 2.5 2.912; roughness: 1; metalness: 0"
       ></a-plane>
 
       <!-- Murs autour de la salle -->
       <a-box
-        position="-1.9405 2 0"
+        position="-2.6 1.25 0"
         width="0.2"
-        height="4"
+        height="2.5"
         depth="5.824"
         color="#D9D9D9"
       ></a-box>
       <a-box
-        position="1.9405 2 0"
+        position="2.6 1.25 0"
         width="0.2"
-        height="4"
+        height="2.5"
         depth="5.824"
         color="#D9D9D9"
       ></a-box>
       <a-box
-        position="0 2 -3.012"
-        width="3.681"
-        height="4"
+        position="0 1.25 -3.012"
+        width="5"
+        height="2.5"
         depth="0.2"
         color="#D9D9D9"
       ></a-box>
       <a-box
-        position="0 2 3.012"
-        width="3.681"
-        height="4"
+        position="0 1.25 3.012"
+        width="5"
+        height="2.5"
         depth="0.2"
         color="#D9D9D9"
       ></a-box>
