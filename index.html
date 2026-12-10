@@ -73,10 +73,10 @@
           look-controls
           wasd-controls
           position="0 1.6 0"
+          cursor="fuse: true; fuseTimeout: 2000; rayOrigin: entity"
+          raycaster="objects: .hublot-target; far: 12"
         >
           <a-entity
-            cursor="fuse: true; fuseTimeout: 2000; rayOrigin: entity"
-            raycaster="objects: .hublot-target; far: 12"
             position="0 0 -1"
             geometry="primitive: ring; radiusInner: 0.008; radiusOuter: 0.012"
             material="shader: flat; color: #6BE3D4"
@@ -156,13 +156,20 @@
 
       <!-- Hublot central lumineux, ajuste a la forme du vitrage -->
       <a-circle
-        id="luminous-machine-window"
-        class="hublot-target"
         position="-0.0126 1.4573 -4.718"
         radius="0.207"
         segments="20"
         scale="0.845 1 1"
         material="shader: flat; color: #6BE3D4; side: double"
+      ></a-circle>
+      <a-circle
+        id="luminous-machine-window"
+        class="hublot-target"
+        position="-0.0126 1.4573 -4.7"
+        radius="0.6"
+        segments="24"
+        scale="0.845 1 1"
+        material="shader: flat; color: #6BE3D4; opacity: 0; transparent: true; side: double"
       ></a-circle>
       <a-entity
         position="-0.0126 1.4573 -4.5"
