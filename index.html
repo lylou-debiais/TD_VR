@@ -24,6 +24,10 @@
           id="plant_lisse-glb"
           src="./models/plant_lisse.glb"
         ></a-asset-item>
+        <a-asset-item
+          id="planttombe-glb"
+          src="./models/planttombe.glb"
+        ></a-asset-item>
       </a-assets>
 
       <a-entity light="type: ambient; color: #78a5a9; intensity: 0.6"></a-entity>
@@ -69,7 +73,15 @@
           look-controls
           wasd-controls
           position="0 1.6 0"
-        ></a-entity>
+        >
+          <a-entity
+            cursor="fuse: true; fuseTimeout: 2000; rayOrigin: entity"
+            raycaster="objects: .hublot-target; far: 12"
+            position="0 0 -1"
+            geometry="primitive: ring; radiusInner: 0.008; radiusOuter: 0.012"
+            material="shader: flat; color: #6BE3D4"
+          ></a-entity>
+        </a-entity>
       </a-entity>
 
       <!-- Bancs agrandis de 25 % par rapport a leur taille precedente -->
@@ -143,7 +155,15 @@
       <a-entity gltf-model="#machine_lisse-glb" position="1.3912 1.014 -5.03" rotation="0 -90 0" scale="0.009201 0.01014 0.009201"></a-entity>
 
       <!-- Hublot central lumineux, ajuste a la forme du vitrage -->
-      <a-circle position="-0.0126 1.4573 -4.718" radius="0.207" segments="20" scale="0.845 1 1" material="shader: flat; color: #6BE3D4; side: double"></a-circle>
+      <a-circle
+        id="luminous-machine-window"
+        class="hublot-target"
+        position="-0.0126 1.4573 -4.718"
+        radius="0.207"
+        segments="20"
+        scale="0.845 1 1"
+        material="shader: flat; color: #6BE3D4; side: double"
+      ></a-circle>
       <a-entity
         position="-0.0126 1.4573 -4.5"
         light="type: point; color: #6BE3D4; intensity: 2.5; distance: 5; decay: 2"
