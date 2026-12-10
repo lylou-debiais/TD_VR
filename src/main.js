@@ -3,14 +3,128 @@ import AFRAME from "aframe";
 import "./style.css";
 
 const THREE = AFRAME.THREE; // à utiliser dans vos composants
+const PLANT_ZONE_RADIUS = 2.5;
 
-const plantPositions = [
-  { x: -0.8, y: 0.65, z: -4.62, rotation: -24, scale: 0.82, delay: 0 },
-  { x: -0.4, y: 0.7, z: -4.62, rotation: 18, scale: 0.95, delay: 180 },
-  { x: 0, y: 0.72, z: -4.62, rotation: -8, scale: 1.05, delay: 360 },
-  { x: 0.4, y: 0.7, z: -4.62, rotation: 22, scale: 0.95, delay: 540 },
-  { x: 0.8, y: 0.65, z: -4.62, rotation: -18, scale: 0.82, delay: 720 },
+if (!AFRAME.components["plant-proximity"]) {
+  AFRAME.registerComponent("plant-proximity", {
+    init() {
+      this.cameraPosition = new THREE.Vector3();
+      this.hublotPosition = new THREE.Vector3();
+      this.cameraDirection = new THREE.Vector3();
+      this.hublotForward = new THREE.Vector3();
+      this.isInZone = false;
+      this.cameraEl = document.querySelector("[camera]");
+      this.hublotEl = document.querySelector("#luminous-machine-window");
+    },
+
+    tick() {
+      if (!this.cameraEl || !this.hublotEl) {
+        return;
+      }
+
+      this.cameraEl.object3D.getWorldPosition(this.cameraPosition);
+      this.hublotEl.object3D.getWorldPosition(this.hublotPosition);
+      this.hublotEl.object3D.getWorldDirection(this.hublotForward);
+      this.cameraDirection.subVectors(this.cameraPosition, this.hublotPosition);
+
+      const isInFront = this.cameraDirection.dot(this.hublotForward) > 0;
+      const isInZone =
+        isInFront &&
+        this.cameraPosition.distanceTo(this.hublotPosition) <=
+          PLANT_ZONE_RADIUS;
+
+      if (isInZone && !this.isInZone) {
+        growPlantsFromHublot();
+      } else if (!isInZone && this.isInZone) {
+        removePlantsFromHublot();
+      }
+
+      this.isInZone = isInZone;
+    },
+  });
+}
+
+const plantSpawns = [
+  {
+    from: "0 1.457 -4.62",
+    to: "-0.8 0.65 -4.62",
+    rotation: "180 -24 0",
+    scale: 0.82,
+    delay: 0,
+  },
+  {
+    from: "0 1.457 -4.62",
+    to: "-0.4 0.7 -4.62",
+    rotation: "180 18 0",
+    scale: 0.95,
+    delay: 700,
+  },
+  {
+    from: "0 1.457 -4.62",
+    to: "0 0.72 -4.62",
+    rotation: "180 -8 0",
+    scale: 1.05,
+    delay: 1400,
+  },
+  {
+    from: "0 1.457 -4.62",
+    to: "0.4 0.7 -4.62",
+    rotation: "180 22 0",
+    scale: 0.95,
+    delay: 2100,
+  },
+  {
+    from: "0 1.457 -4.62",
+    to: "0.8 0.65 -4.62",
+    rotation: "180 -18 0",
+    scale: 0.82,
+    delay: 2800,
+  },
 ];
+
+let machinePlantIndex = 0;
+
+function addMachinePlant(from, to, rotation, scale) {
+  plantSpawns.push({
+    from: from.join(" "),
+    to: to.join(" "),
+    rotation: rotation.join(" "),
+    scale,
+    delay: (machinePlantIndex % 5) * 700,
+  });
+  machinePlantIndex += 1;
+}
+
+const sideMachineZPositions = [-2.101, -1.405, -0.709, 0.709, 1.405, 2.101];
+
+for (const rowY of [0, 1.014]) {
+  for (const z of sideMachineZPositions) {
+    for (const side of [-1, 1]) {
+      const x = side * 1.72;
+      addMachinePlant(
+        [x, rowY + 0.95, z],
+        [x, rowY + 0.45, z],
+        [180, 0, 0],
+        0.42
+      );
+    }
+  }
+}
+
+for (const rowY of [0, 1.014]) {
+  for (const x of [-1.3912, -0.6956, 0, 0.6956, 1.3912]) {
+    if (rowY === 1.014 && x === 0) {
+      continue;
+    }
+
+    addMachinePlant(
+      [x, rowY + 0.95, -4.62],
+      [x, rowY + 0.45, -4.62],
+      [180, 0, 0],
+      0.42
+    );
+  }
+}
 
 function growPlantsFromHublot() {
   const scene = document.querySelector("a-scene");
@@ -22,44 +136,39 @@ function growPlantsFromHublot() {
 
   hublot.dataset.plantsSpawned = "true";
 
-  for (const plantPosition of plantPositions) {
+  for (const plantSpawn of plantSpawns) {
     const plant = document.createElement("a-entity");
-    const targetPosition = `${plantPosition.x} ${plantPosition.y} ${plantPosition.z}`;
-    const targetScale = `${plantPosition.scale} ${plantPosition.scale} ${plantPosition.scale}`;
+    const targetScale = `${plantSpawn.scale} ${plantSpawn.scale} ${plantSpawn.scale}`;
 
     plant.setAttribute("gltf-model", "#planttombe-glb");
-    plant.setAttribute("position", "0 1.457 -4.62");
-    plant.setAttribute("rotation", `180 ${plantPosition.rotation} 0`);
+    plant.classList.add("hublot-plant");
+    plant.setAttribute("position", plantSpawn.from);
+    plant.setAttribute("rotation", plantSpawn.rotation);
     plant.setAttribute("scale", "0.001 0.001 0.001");
     plant.setAttribute(
       "animation__drape",
-      `property: position; to: ${targetPosition}; dur: 2200; delay: ${plantPosition.delay}; easing: easeOutCubic`
+      `property: position; to: ${plantSpawn.to}; dur: 4500; delay: ${plantSpawn.delay}; easing: easeInOutCubic`
     );
     plant.setAttribute(
       "animation__grow",
-      `property: scale; to: ${targetScale}; dur: 2200; delay: ${plantPosition.delay}; easing: easeOutCubic`
+      `property: scale; to: ${targetScale}; dur: 4500; delay: ${plantSpawn.delay}; easing: easeInOutCubic`
     );
 
     scene.appendChild(plant);
   }
 }
 
+function removePlantsFromHublot() {
+  document.querySelectorAll(".hublot-plant").forEach((plant) => plant.remove());
+
+  const hublot = document.querySelector("#luminous-machine-window");
+  if (hublot) {
+    hublot.dataset.plantsSpawned = "false";
+  }
+}
+
 const scene = document.querySelector("a-scene");
 
 if (scene) {
-  if (scene.hasLoaded) {
-    document
-      .querySelector("#luminous-machine-window")
-      ?.addEventListener("click", growPlantsFromHublot);
-  } else {
-    scene.addEventListener(
-      "loaded",
-      () => {
-        document
-          .querySelector("#luminous-machine-window")
-          ?.addEventListener("click", growPlantsFromHublot);
-      },
-      { once: true }
-    );
-  }
+  scene.setAttribute("plant-proximity", "");
 }
