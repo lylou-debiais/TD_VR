@@ -600,7 +600,7 @@ Un fichier glTF contient : des maillages (_meshes_), des matériaux PBR (couleur
 
 [Poly Pizza](https://poly.pizza) propose des modèles **low-poly** (peu de triangles), parfaits pour un casque autonome.
 
-Téléchargez au format **GLB** et rangez le fichier dans `public/models/plant.glb`.
+Téléchargez au format **GLB** et rangez le fichier dans `public/models/plant_lisse.glb`.
 
 **Inspecter le fichier avant de coder.** Un visualiseur glTF en ligne (par exemple celui de Don McCurdy) affiche l’arbre des nœuds, les matériaux et les dimensions. Vous y verrez comment le modèle est découpé.
 
@@ -616,7 +616,7 @@ Pour chaque modèle :
 ```html
 <a-scene>
   <a-assets timeout="10000">
-    <a-asset-item id="plant-glb" src="models/plant.glb"></a-asset-item>
+    <a-asset-item id="plant_lisse-glb" src="models/plant_lisse.glb"></a-asset-item>
   </a-assets>
   ...
 </a-scene>
@@ -634,7 +634,7 @@ Le fonctionnement :
 
 ```html
 <a-entity position="0 0 -9">
-  <a-gltf-model src="#plant-glb"></a-gltf-model>
+  <a-gltf-model src="#plant_lisse-glb"></a-gltf-model>
 </a-entity>
 ```
 
