@@ -9,7 +9,7 @@
   <body>
     <a-scene
       background="color: #071923"
-      fog="type: exponential; color: #102b35; density: 0.5"
+      fog="type: exponential; color: #102b35; density: 0.35"
     >
       <a-assets timeout="10000">
         <a-asset-item
@@ -20,6 +20,7 @@
           id="bench_lisse-glb"
           src="./models/bench_lisse.glb"
         ></a-asset-item>
+        <a-asset-item id="plant-glb" src="./models/plant.glb"></a-asset-item>
       </a-assets>
 
       <a-entity light="type: ambient; color: #78a5a9; intensity: 0.6"></a-entity>
@@ -93,6 +94,11 @@
         rotation="0 180 0"
         scale="1.78749 2.38128 3.77064"
       ></a-entity>
+      <a-entity
+        gltf-model="#plant-glb"
+        position="0.0563 0 -0.0265"
+        scale="0.2 0.2 0.2"
+      ></a-entity>
 
       <!-- Machines laterales, largeur identique a celles du mur du fond -->
       <a-entity gltf-model="#machine_lisse-glb" position="-2.143 0 -2.101" rotation="0 0 0" scale="0.009201 0.01014 0.009201"></a-entity>
@@ -132,6 +138,9 @@
       <a-entity gltf-model="#machine_lisse-glb" position="0 1.014 -5.03" rotation="0 -90 0" scale="0.009201 0.01014 0.009201"></a-entity>
       <a-entity gltf-model="#machine_lisse-glb" position="0.6956 1.014 -5.03" rotation="0 -90 0" scale="0.009201 0.01014 0.009201"></a-entity>
       <a-entity gltf-model="#machine_lisse-glb" position="1.3912 1.014 -5.03" rotation="0 -90 0" scale="0.009201 0.01014 0.009201"></a-entity>
+
+      <!-- Hublot central lumineux, ajuste a la forme du vitrage -->
+      <a-circle position="-0.0126 1.4573 -4.718" radius="0.207" segments="20" scale="0.845 1 1" material="shader: flat; color: #6BE3D4; side: double"></a-circle>
 
       <!-- Sol en damier : 5 m × 10,824 m -->
       <a-plane
