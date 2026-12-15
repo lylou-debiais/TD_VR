@@ -39,6 +39,18 @@
           src="./models/planttombe.glb"
         ></a-asset-item>
         <a-asset-item id="lampe-glb" src="./models/lampe_lisse.glb"></a-asset-item>
+        <a-mixin
+          id="damier-joint"
+          material="color: #102b40; roughness: 1; metalness: 0"
+        ></a-mixin>
+        <a-mixin
+          id="damier-bleu-clair"
+          material="color: #4b829e; roughness: 1; metalness: 0"
+        ></a-mixin>
+        <a-mixin
+          id="damier-bleu-fonce"
+          material="color: #234963; roughness: 1; metalness: 0"
+        ></a-mixin>
       </a-assets>
 
       <a-entity light="type: ambient; color: #78a5a9; intensity: 0.6"></a-entity>
@@ -76,7 +88,7 @@
         ></a-entity>
       </a-entity>
 
-      <a-entity id="camera-rig" position="0 0 4.5">
+      <a-entity id="camera-rig" position="0 0 6.8">
         <a-entity
           camera
           look-controls
@@ -190,11 +202,396 @@
 
       <!-- Sol en damier : 5 m × 10,824 m -->
       <a-plane
-        position="0 0 0"
+        position="0 0.001 0"
         rotation="-90 0 0"
         width="5"
         height="10.824"
-        material="src: #checkerboard; repeat: 2.5 5.412; roughness: 1; metalness: 0"
+        mixin="damier-joint"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 -4.92"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 -4.92"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 -4.92"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 -4.92"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 -4.92"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 -3.936"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 -3.936"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 -3.936"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 -3.936"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 -3.936"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 -2.952"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 -2.952"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 -2.952"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 -2.952"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 -2.952"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 -1.968"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 -1.968"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 -1.968"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 -1.968"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 -1.968"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 -0.984"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 -0.984"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 -0.984"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 -0.984"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 -0.984"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 0"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 0"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 0"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 0"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 0"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 0.984"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 0.984"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 0.984"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 0.984"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 0.984"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 1.968"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 1.968"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 1.968"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 1.968"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 1.968"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 2.952"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 2.952"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 2.952"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 2.952"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 2.952"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 3.936"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 3.936"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 3.936"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 3.936"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 3.936"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="-2 0.003 4.92"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="-1 0.003 4.92"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="0 0.003 4.92"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
+      ></a-plane>
+      <a-plane
+        position="1 0.003 4.92"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-fonce"
+      ></a-plane>
+      <a-plane
+        position="2 0.003 4.92"
+        rotation="-90 0 0"
+        width="0.985"
+        height="0.969"
+        mixin="damier-bleu-clair"
       ></a-plane>
 
       <!-- Murs autour de la salle -->
