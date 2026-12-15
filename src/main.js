@@ -5,6 +5,70 @@ import "./style.css";
 const THREE = AFRAME.THREE; // à utiliser dans vos composants
 const PLANT_ZONE_RADIUS = 2.5;
 
+if (!AFRAME.components["streaming-positional-audio"]) {
+  AFRAME.registerComponent("streaming-positional-audio", {
+    schema: {
+      src: { type: "selector" },
+      volume: { default: 1 },
+      refDistance: { default: 1 },
+      rolloffFactor: { default: 1 },
+    },
+
+    init() {
+      const scene = this.el.sceneEl;
+      const audioElement = this.data.src;
+
+      if (!audioElement) {
+        console.error("La source audio de la machine est introuvable.");
+        return;
+      }
+
+      this.audioElement = audioElement;
+      this.listener = scene.audioListener || new THREE.AudioListener();
+      scene.audioListener = this.listener;
+
+      this.onCameraSetActive = (event) => {
+        event.detail.cameraEl.getObject3D("camera").add(this.listener);
+      };
+      scene.addEventListener("camera-set-active", this.onCameraSetActive);
+
+      if (scene.camera) {
+        scene.camera.add(this.listener);
+      }
+
+      this.positionalAudio = new THREE.PositionalAudio(this.listener);
+      this.positionalAudio.hasPlaybackControl = false;
+      this.positionalAudio.setDistanceModel("inverse");
+      this.positionalAudio.setRefDistance(this.data.refDistance);
+      this.positionalAudio.setRolloffFactor(this.data.rolloffFactor);
+      this.positionalAudio.setVolume(this.data.volume);
+      this.el.object3D.add(this.positionalAudio);
+
+      this.mediaSource =
+        this.listener.context.createMediaElementSource(audioElement);
+      this.mediaSource.connect(this.positionalAudio.panner);
+    },
+
+    startAudio() {
+      return Promise.all([
+        this.listener.context.resume(),
+        this.audioElement.play(),
+      ]);
+    },
+
+    remove() {
+      this.el.sceneEl.removeEventListener(
+        "camera-set-active",
+        this.onCameraSetActive
+      );
+      this.audioElement.pause();
+      this.mediaSource.disconnect();
+      this.positionalAudio.disconnect();
+      this.el.object3D.remove(this.positionalAudio);
+    },
+  });
+}
+
 if (!AFRAME.components["plant-proximity"]) {
   AFRAME.registerComponent("plant-proximity", {
     init() {
@@ -172,3 +236,23 @@ const scene = document.querySelector("a-scene");
 if (scene) {
   scene.setAttribute("plant-proximity", "");
 }
+
+const entryScreen = document.querySelector("#ecran-entree");
+const entryButton = document.querySelector("#btn-entrer");
+
+entryButton?.addEventListener("click", () => {
+  const machineSound = document.querySelector("[streaming-positional-audio]")
+    ?.components["streaming-positional-audio"];
+
+  if (!machineSound?.audioElement) {
+    console.error("Le son spatialisé de la machine n'est pas prêt.");
+    return;
+  }
+
+  machineSound.startAudio().catch((error) => {
+    console.error("Impossible de démarrer le son de la machine.", error);
+  });
+
+  entryScreen.style.opacity = "0";
+  window.setTimeout(() => entryScreen.remove(), 1000);
+});

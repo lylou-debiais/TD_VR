@@ -7,6 +7,16 @@
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
+    <div id="ecran-entree">
+      <p>METTEZ UN CASQUE AUDIO</p>
+      <button id="btn-entrer" type="button">ENTRER DANS LE LIEU</button>
+    </div>
+    <audio
+      id="son-machine"
+      src="./models/Bruit Blanc  🎼 2hrs Son Essorage  Spinning Washing Machine Sound  Relaxation - Endormir bébé.mp3"
+      preload="none"
+      loop
+    ></audio>
     <a-scene
       background="color: #071923"
       fog="type: exponential; color: #102b35; density: 0.4"
@@ -173,6 +183,10 @@
       <a-entity
         position="-0.0126 1.4573 -4.5"
         light="type: point; color: #6BE3D4; intensity: 2.5; distance: 5; decay: 2"
+      ></a-entity>
+      <a-entity
+        position="-0.0126 1.4573 -4.7"
+        streaming-positional-audio="src: #son-machine; volume: 0.7; refDistance: 1.5; rolloffFactor: 1.5"
       ></a-entity>
 
       <!-- Sol en damier : 5 m × 10,824 m -->
